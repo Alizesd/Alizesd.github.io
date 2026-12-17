@@ -64,12 +64,6 @@
     body {
       position: relative;
       min-block-size: 100dvb;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding-inline: clamp(2rem, 8vw, 6.5rem);
-      padding-block: clamp(3rem, 9vh, 6rem);
     }
 
     body::before {
@@ -96,10 +90,24 @@
       100% { background-position: 800px -800px; }
     }
 
-    /* 舒展的双栏布局，还原截图留白比例 */
+    /* 舒展的双栏首屏布局（严格占满首屏 100dvb，下方留白彩蛋区需滚动才可见） */
     .page-shell {
       position: relative;
       z-index: 1;
+      inline-size: 100%;
+    }
+
+    .hero-stage {
+      min-block-size: 100dvb;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding-inline: clamp(2rem, 8vw, 6.5rem);
+      padding-block: clamp(3rem, 9vh, 6rem);
+    }
+
+    .hero-inner {
       inline-size: min(100%, var(--layout-max-width));
       container: profile-layout / inline-size;
     }
@@ -363,6 +371,136 @@
 
     .sound-toggle[aria-pressed="false"] .icon-sound-off {
       display: block;
+    }
+
+    /* ============================================================
+       底部彩蛋区：向下滚动才可见的像素水怪 + CITY 风格喷气升空回到顶部
+       ============================================================ */
+    .nessie-stage {
+      min-block-size: 48dvb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-block-end: clamp(3.5rem, 9dvb, 6rem);
+      padding-inline: 1.5rem;
+    }
+
+    .nessie-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: scale 0.36s var(--ease-spring), translate 0.36s var(--ease-spring), opacity 0.2s ease;
+    }
+
+    .nessie-btn:hover,
+    .nessie-btn:focus-visible {
+      scale: 1.09;
+      translate: 0 -6px;
+    }
+
+    .nessie-btn:active {
+      scale: 0.96;
+    }
+
+    .nessie-btn:focus-visible {
+      outline: 2px dashed #a6d982;
+      outline-offset: 6px;
+      border-radius: 16px;
+    }
+
+    .nessie-btn.is-launching {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nessie-img {
+      display: block;
+      inline-size: 92px;
+      block-size: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.08));
+    }
+
+    /* 喷气升空全屏动画层 */
+    .nessie-liftoff {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+    }
+
+    .nessie-liftoff.active {
+      display: block;
+    }
+
+    .nessie-rocket {
+      position: fixed;
+      inline-size: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform;
+      transform-origin: center bottom;
+    }
+
+    .nessie-rocket-body {
+      display: block;
+      inline-size: 92px;
+      block-size: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.1));
+    }
+
+    .nessie-rocket.is-charging .nessie-rocket-body {
+      animation: nessie-rumble 0.08s steps(2) infinite;
+    }
+
+    @keyframes nessie-rumble {
+      0%   { transform: translate(-2px, 2px) scale(1.06, 0.92); }
+      50%  { transform: translate(2px, 1px) scale(1.04, 0.94); }
+      100% { transform: translate(-1px, 2px) scale(1.06, 0.92); }
+    }
+
+    /* 像素风柔和尾焰（嫩黄核心 + 暖桃橘中层 + 浅青微光） */
+    .pixel-flame {
+      position: relative;
+      z-index: 1;
+      margin-block-start: -8px;
+      inline-size: 46px;
+      block-size: 56px;
+      image-rendering: pixelated;
+      transform-origin: center top;
+      animation: pixel-flame-flicker 0.14s steps(2) infinite;
+    }
+
+    @keyframes pixel-flame-flicker {
+      0%   { transform: scaleY(0.92) scaleX(1.04); opacity: 0.96; }
+      50%  { transform: scaleY(1.14) scaleX(0.94); opacity: 1; }
+      100% { transform: scaleY(0.98) scaleX(1.02); opacity: 0.95; }
+    }
+
+    /* 像素风喷射气团云朵粒子 */
+    .pixel-puff {
+      position: fixed;
+      pointer-events: none;
+      image-rendering: pixelated;
+      will-change: transform, opacity;
+      z-index: 1;
     }
 
     /* ============================================================
@@ -630,7 +768,9 @@
       </svg>
     </button>
 
-    <div class="profile-grid">
+    <section class="hero-stage">
+      <div class="hero-inner">
+        <div class="profile-grid">
       <!-- 左侧：头像 + 手写标题 + 简介 + 社交图标 -->
       <section class="profile-intro" aria-label="Profile">
         <div class="ve-avatar-wrap movable-block" style="display: block; width: fit-content; --tx: -172px; --ty: -56px;"><img class="avatar anim-avatar" src="./alizesd-avatar.png" alt="Alizesd avatar" width="86" height="86"></div>
@@ -700,6 +840,36 @@
           </li>
         </ul>
       </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部彩蛋区：向下滚动才可见的像素海怪，点击喷气带着页面回到顶部 -->
+    <footer class="nessie-stage" aria-label="Back to top">
+      <button type="button" class="nessie-btn" id="nessieBtn" aria-label="点击海怪喷气回到顶部" title="点我喷气回到顶部！">
+        <img class="nessie-img" src="./alizesd-nessie.png" alt="Pixel Nessie" width="92" height="111">
+      </button>
+    </footer>
+
+    <!-- 海怪喷气升空动画层 -->
+    <div class="nessie-liftoff" id="nessieLiftoff" aria-hidden="true">
+      <div class="nessie-rocket" id="nessieRocket">
+        <img class="nessie-rocket-body" src="./alizesd-nessie.png" alt="" width="92" height="111">
+        <!-- 像素风柔和浅色尾焰 SVG -->
+        <svg class="pixel-flame" viewBox="0 0 12 15" shape-rendering="crispEdges" aria-hidden="true">
+          <!-- 外层柔和浅青微光 -->
+          <rect x="2" y="0" width="8" height="3" fill="#bcebe6" />
+          <rect x="1" y="2" width="10" height="4" fill="#ffd2a6" />
+          <rect x="2" y="6" width="8" height="4" fill="#ffb88c" />
+          <rect x="3" y="10" width="6" height="2" fill="#ffd2a6" />
+          <rect x="4" y="12" width="4" height="2" fill="#ffe9a8" />
+          <rect x="5" y="14" width="2" height="1" fill="#ffffff" />
+          <!-- 中心暖黄白亮核 -->
+          <rect x="3" y="1" width="6" height="4" fill="#fff0ad" />
+          <rect x="4" y="5" width="4" height="4" fill="#fff6cc" />
+          <rect x="5" y="9" width="2" height="2" fill="#ffffff" />
+        </svg>
+      </div>
     </div>
 
     <!-- 邮箱弹窗 -->
@@ -823,15 +993,22 @@
           const dlg = document.getElementById(trigger.getAttribute('data-open-dialog'));
           if (dlg && !dlg.open) {
             e.preventDefault();
-            playSoft('rise', trigger);
+            playSoft('bubble', trigger);
             dlg.showModal();
           }
           return;
         }
 
-        const navOrSocial = e.target.closest('.social-link, .link-item a');
-        if (navOrSocial && !isEditing) {
-          playSoft('tap', navOrSocial);
+        const socialEl = e.target.closest('.social-link');
+        if (socialEl && !isEditing) {
+          playSoft('bubble', socialEl);
+          return;
+        }
+
+        const linkEl = e.target.closest('.link-item a');
+        if (linkEl && !isEditing) {
+          playSoft('tap', linkEl);
+          return;
         }
 
         const closeBtn = e.target.closest('[data-close-dialog]');
@@ -863,6 +1040,177 @@
           e.target.close();
         }
       });
+
+      /* ============================================================
+         像素海怪喷气升空回到顶部（参考 CITY 官网 liftoff 节奏）
+         ============================================================ */
+      const nessieBtn = document.getElementById('nessieBtn');
+      const nessieLiftoff = document.getElementById('nessieLiftoff');
+      const nessieRocket = document.getElementById('nessieRocket');
+      let nessieLaunching = false;
+
+      const PUFF_COLORS = ['#ffffff', '#f1f4f8', '#e3e8ef', '#eef7f4', '#fff5e4'];
+
+      function createPixelPuffSvg(size, fill, shade) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 10 8');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(Math.round(size * 0.8)));
+        svg.setAttribute('shape-rendering', 'crispEdges');
+        svg.classList.add('pixel-puff');
+        svg.innerHTML =
+          `<rect x="2" y="0" width="6" height="1" fill="${fill}"/>` +
+          `<rect x="1" y="1" width="8" height="2" fill="${fill}"/>` +
+          `<rect x="0" y="3" width="10" height="3" fill="${fill}"/>` +
+          `<rect x="1" y="6" width="8" height="1" fill="${shade}"/>` +
+          `<rect x="2" y="7" width="6" height="1" fill="${shade}"/>` +
+          `<rect x="2" y="2" width="2" height="1" fill="#ffffff"/>`;
+        return svg;
+      }
+
+      function spawnPixelPuff(x, y, vx, vy, size, lifeMs) {
+        if (!nessieLiftoff) return;
+        const fill = PUFF_COLORS[Math.floor(Math.random() * PUFF_COLORS.length)];
+        const shade = '#d8dfe8';
+        const puff = createPixelPuffSvg(size, fill, shade);
+        puff.style.left = `${x - size / 2}px`;
+        puff.style.top = `${y - size * 0.4}px`;
+        nessieLiftoff.appendChild(puff);
+
+        const start = performance.now();
+        const anim = (now) => {
+          const t = Math.min(1, (now - start) / lifeMs);
+          const ease = 1 - Math.pow(1 - t, 2);
+          const dx = vx * ease;
+          const dy = vy * ease;
+          const sc = 0.65 + 0.85 * ease;
+          puff.style.transform = `translate(${dx}px, ${dy}px) scale(${sc})`;
+          puff.style.opacity = String(1 - Math.pow(t, 1.6));
+          if (t < 1) requestAnimationFrame(anim);
+          else puff.remove();
+        };
+        requestAnimationFrame(anim);
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      if (nessieBtn && nessieLiftoff && nessieRocket) {
+        nessieBtn.addEventListener('click', () => {
+          if (nessieLaunching) return;
+          nessieLaunching = true;
+
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduceMotion) {
+            playSoft('swoosh', nessieBtn);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => { nessieLaunching = false; }, 600);
+            return;
+          }
+
+          const rect = nessieBtn.querySelector('.nessie-img').getBoundingClientRect();
+          const baseX = rect.left;
+          const baseY = rect.top;
+          const centerX = rect.left + rect.width / 2;
+          const nozzleY = rect.bottom - 4;
+
+          nessieBtn.classList.add('is-launching');
+          nessieLiftoff.classList.add('active');
+          nessieRocket.classList.add('is-charging');
+          nessieRocket.style.left = `${baseX}px`;
+          nessieRocket.style.top = `${baseY}px`;
+          nessieRocket.style.transform = 'translateY(0px)';
+
+          // 阶段 1：点火蓄力（0 ~ 320ms），下方爆出左右像素气团
+          playSoft('swoosh', nessieBtn);
+          for (let i = 0; i < 12; i++) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const spread = 24 + Math.random() * 68;
+            const drop = 12 + Math.random() * 44;
+            setTimeout(() => {
+              spawnPixelPuff(
+                centerX + (Math.random() - 0.5) * 20,
+                nozzleY + Math.random() * 8,
+                side * spread,
+                drop,
+                22 + Math.round(Math.random() * 18),
+                520 + Math.random() * 260
+              );
+            }, i * 24);
+          }
+
+          // 阶段 2：喷气升空，带着页面平滑回到顶部（320ms ~ 1420ms）
+          const startScrollY = window.scrollY;
+          const flyStart = performance.now() + 320;
+          const scrollDur = 1050;
+          const exitDur = 420;
+          let lastPuffTime = 0;
+          let whooshPlayed = false;
+
+          const tick = (now) => {
+            if (now < flyStart) {
+              requestAnimationFrame(tick);
+              return;
+            }
+
+            if (!whooshPlayed) {
+              whooshPlayed = true;
+              nessieRocket.classList.remove('is-charging');
+              playSoft('whoosh', nessieBtn);
+            }
+
+            const elapsed = now - flyStart;
+            const pScroll = Math.min(1, elapsed / scrollDur);
+            const eScroll = easeInOutCubic(pScroll);
+
+            // 页面同步被带上顶部
+            window.scrollTo(0, Math.round(startScrollY * (1 - eScroll)));
+
+            // 海怪从底部先抬升到屏幕中上部，到达顶部后加速冲出画面
+            let offsetY;
+            if (elapsed <= scrollDur) {
+              const targetLift = -(baseY - window.innerHeight * 0.28);
+              offsetY = targetLift * eScroll;
+            } else {
+              const pExit = Math.min(1, (elapsed - scrollDur) / exitDur);
+              const eExit = pExit * pExit;
+              const startLift = -(baseY - window.innerHeight * 0.28);
+              const endLift = -(baseY + 260);
+              offsetY = startLift + (endLift - startLift) * eExit;
+            }
+
+            nessieRocket.style.transform = `translateY(${offsetY}px)`;
+
+            // 沿途持续喷射像素烟雾云团
+            if (now - lastPuffTime > 42 && elapsed < scrollDur + exitDur * 0.7) {
+              lastPuffTime = now;
+              const currentNozzleY = nozzleY + offsetY + 14;
+              spawnPixelPuff(
+                centerX + (Math.random() - 0.5) * 22,
+                currentNozzleY,
+                (Math.random() - 0.5) * 56,
+                46 + Math.random() * 54,
+                20 + Math.round(Math.random() * 20),
+                520 + Math.random() * 220
+              );
+            }
+
+            if (elapsed < scrollDur + exitDur) {
+              requestAnimationFrame(tick);
+            } else {
+              // 阶段 3：完全飞出顶部后复位
+              nessieLiftoff.classList.remove('active');
+              nessieRocket.style.transform = 'translateY(0px)';
+              nessieBtn.classList.remove('is-launching');
+              nessieLaunching = false;
+            }
+          };
+
+          requestAnimationFrame(tick);
+        });
+      }
     </script>
   </main>
 </body></html>
