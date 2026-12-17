@@ -431,6 +431,11 @@
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.08));
     }
 
+    .nessie-img.is-crayon,
+    .nessie-rocket-body.is-crayon {
+      image-rendering: auto;
+    }
+
     /* 喷气升空全屏动画层 */
     .nessie-liftoff {
       position: fixed;
@@ -1042,12 +1047,36 @@
       });
 
       /* ============================================================
-         像素海怪喷气升空回到顶部（参考 CITY 官网 liftoff 节奏）
+         双水怪（像素风 ↔ 蜡笔手绘风）交替出现 + 喷气升空回到顶部
          ============================================================ */
       const nessieBtn = document.getElementById('nessieBtn');
       const nessieLiftoff = document.getElementById('nessieLiftoff');
       const nessieRocket = document.getElementById('nessieRocket');
+      const nessieBtnImg = nessieBtn?.querySelector('.nessie-img');
+      const nessieRocketImg = nessieRocket?.querySelector('.nessie-rocket-body');
       let nessieLaunching = false;
+
+      const NESSIE_VARIANTS = [
+        { src: './alizesd-nessie.png', alt: 'Pixel Nessie', isCrayon: false },
+        { src: './alizesd-nessie-crayon.png', alt: 'Crayon Nessie', isCrayon: true },
+      ];
+      // 预加载两只水怪图片，切换零闪烁
+      NESSIE_VARIANTS.forEach((v) => { const im = new Image(); im.src = v.src; });
+
+      let nessieIndex = 0;
+      function applyNessieVariant(idx) {
+        const v = NESSIE_VARIANTS[idx % NESSIE_VARIANTS.length];
+        if (nessieBtnImg) {
+          nessieBtnImg.src = v.src;
+          nessieBtnImg.alt = v.alt;
+          nessieBtnImg.classList.toggle('is-crayon', v.isCrayon);
+        }
+        if (nessieRocketImg) {
+          nessieRocketImg.src = v.src;
+          nessieRocketImg.classList.toggle('is-crayon', v.isCrayon);
+        }
+      }
+      applyNessieVariant(nessieIndex);
 
       const PUFF_COLORS = ['#ffffff', '#f1f4f8', '#e3e8ef', '#eef7f4', '#fff5e4'];
 
@@ -1106,7 +1135,11 @@
           if (reduceMotion) {
             playSoft('swoosh', nessieBtn);
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => { nessieLaunching = false; }, 600);
+            setTimeout(() => {
+              nessieIndex = (nessieIndex + 1) % NESSIE_VARIANTS.length;
+              applyNessieVariant(nessieIndex);
+              nessieLaunching = false;
+            }, 600);
             return;
           }
 
@@ -1200,9 +1233,11 @@
             if (elapsed < scrollDur + exitDur) {
               requestAnimationFrame(tick);
             } else {
-              // 阶段 3：完全飞出顶部后复位
+              // 阶段 3：完全飞出顶部后复位，并交替切换为另一只小水怪
               nessieLiftoff.classList.remove('active');
               nessieRocket.style.transform = 'translateY(0px)';
+              nessieIndex = (nessieIndex + 1) % NESSIE_VARIANTS.length;
+              applyNessieVariant(nessieIndex);
               nessieBtn.classList.remove('is-launching');
               nessieLaunching = false;
             }
