@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" style="--avatar-size: 100px; --greeting-size: 76px; --link-py: 46px; --greeting-lh: 1.23;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hi! I'm Alizesd.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Just+Me+Again+Down+Here&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-handwriting: 'Just Me Again Down Here', cursive;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --color-bg: #ffffff;
+      --color-ink: #262626;
+      --color-muted: #6e7378;
+      --color-divider: #ececec;
+
+      /* 4 组链接主题色 */
+      --link-green: #6db84b;
+      --link-pink: #e57a9c;
+      --link-cyan: #54a8ba;
+      --link-lavender: #8f7cd8;
+
+      /* 社交品牌色 */
+      --brand-bilibili: #fb7299;
+      --brand-email: #eb7a08;
+      --brand-wechat: #1ab368;
+      --brand-github: #2b3137;
+
+      /* Orix Framer 风格缓动曲线 */
+      --ease-orix: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 可调排版参数 */
+      --layout-max-width: 1020px;
+      --layout-gap: clamp(3.5rem, 11cqi, 9rem);
+      --avatar-size: 86px;
+      --avatar-mb: 2.1rem;
+      --greeting-size: clamp(2.65rem, 2.2rem + 1.6vw, 3.45rem);
+      --greeting-lh: 1.38;
+      --link-py: 1.95rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 浅灰立体漂浮特殊符号（+ # * ? %）斜向平铺背景 */
+    body {
+      position: relative;
+      min-block-size: 100dvb;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding-inline: clamp(2rem, 8vw, 6.5rem);
+      padding-block: clamp(3rem, 9vh, 6rem);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cdefs%3E%3Cfilter id='d3' x='-30%25' y='-30%25' width='180%25' height='180%25'%3E%3CfeDropShadow dx='2' dy='3' stdDeviation='1.4' flood-color='%237b8494' flood-opacity='0.26'/%3E%3CfeDropShadow dx='5' dy='8' stdDeviation='4.5' flood-color='%237b8494' flood-opacity='0.14'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23d3)' font-family='Inter,Arial Black,sans-serif' font-weight='800' fill='%23e2e5ea' stroke='%23f7f8fa' stroke-width='0.7' text-anchor='middle' dominant-baseline='central'%3E%3Ctext x='105' y='80' font-size='34' transform='rotate(-22 105 80)'%3E%2B%3C/text%3E%3Ctext x='310' y='145' font-size='30' transform='rotate(24 310 145)'%3E%23%3C/text%3E%3Ctext x='530' y='75' font-size='36' transform='rotate(-16 530 75)'%3E*%3C/text%3E%3Ctext x='720' y='115' font-size='31' transform='rotate(30 720 115)'%3E%3F%3C/text%3E%3Ctext x='75' y='290' font-size='28' transform='rotate(-32 75 290)'%3E%25%3C/text%3E%3Ctext x='245' y='315' font-size='34' transform='rotate(20 245 315)'%3E*%3C/text%3E%3Ctext x='415' y='325' font-size='32' transform='rotate(-28 415 325)'%3E%2B%3C/text%3E%3Ctext x='655' y='275' font-size='30' transform='rotate(18 655 275)'%3E%23%3C/text%3E%3Ctext x='155' y='485' font-size='31' transform='rotate(-36 155 485)'%3E%3F%3C/text%3E%3Ctext x='375' y='535' font-size='30' transform='rotate(26 375 535)'%3E%23%3C/text%3E%3Ctext x='565' y='495' font-size='35' transform='rotate(-22 565 495)'%3E%2B%3C/text%3E%3Ctext x='745' y='475' font-size='34' transform='rotate(36 745 475)'%3E*%3C/text%3E%3Ctext x='55' y='650' font-size='30' transform='rotate(24 55 650)'%3E%3F%3C/text%3E%3Ctext x='195' y='715' font-size='32' transform='rotate(-24 195 715)'%3E%2B%3C/text%3E%3Ctext x='475' y='655' font-size='28' transform='rotate(32 475 655)'%3E%25%3C/text%3E%3Ctext x='625' y='750' font-size='34' transform='rotate(-18 625 750)'%3E*%3C/text%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-position: 0 0;
+      background-size: 400px 400px;
+      animation: alizesd-bg-drift 30s linear infinite;
+    }
+
+    @media (min-width: 960px) {
+      body::before {
+        background-size: 800px 800px;
+      }
+    }
+
+    @keyframes alizesd-bg-drift {
+      0% { background-position: 0px 0px; }
+      100% { background-position: 800px -800px; }
+    }
+
+    /* 舒展的双栏布局，还原截图留白比例 */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      inline-size: min(100%, var(--layout-max-width));
+      container: profile-layout / inline-size;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(300px, 430px);
+      justify-content: space-between;
+      column-gap: var(--layout-gap);
+      row-gap: 3.5rem;
+      align-items: center;
+    }
+
+    .profile-grid[data-layout="stacked"] {
+      grid-template-columns: minmax(280px, 460px);
+      justify-content: center;
+    }
+
+    .profile-grid[data-layout="swapped"] .profile-intro {
+      order: 2;
+    }
+
+    .profile-grid[data-layout="swapped"] nav {
+      order: 1;
+    }
+
+    .movable-block {
+      translate: var(--tx, 0px) var(--ty, 0px);
+    }
+
+    /* 左侧个人信息区 */
+    .profile-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .avatar {
+      display: block;
+      inline-size: var(--avatar-size);
+      block-size: var(--avatar-size);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-block-end: var(--avatar-mb);
+      transition: transform 0.45s var(--ease-spring), box-shadow 0.35s var(--ease-orix);
+    }
+
+    .avatar:hover {
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .greeting {
+      margin: 0;
+      font-family: var(--font-handwriting);
+      font-weight: 400;
+      font-size: var(--greeting-size);
+      line-height: var(--greeting-lh);
+      letter-spacing: 0.015em;
+      color: var(--color-ink);
+    }
+
+    .greeting .line {
+      display: block;
+    }
+
+    .greeting .word {
+      display: inline-block;
+    }
+
+    .tagline {
+      margin-block: 1.35rem 2.15rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 400;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--color-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .social-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .social-link {
+      inline-size: 48px;
+      block-size: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      text-decoration: none;
+      transition:
+        transform 0.35s var(--ease-spring),
+        box-shadow 0.3s var(--ease-orix),
+        opacity 0.2s ease;
+    }
+
+    .social-link:hover,
+    .social-link:focus-visible {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    .social-link:active {
+      transform: translateY(-1px) scale(0.96);
+    }
+
+    .social-link:focus-visible {
+      outline: 2px solid var(--color-ink);
+      outline-offset: 3px;
+    }
+
+    .social-link svg {
+      display: block;
+      inline-size: 20px;
+      block-size: 20px;
+    }
+
+    .social-link--bilibili { background-color: var(--brand-bilibili); }
+    .social-link--email    { background-color: var(--brand-email); }
+    .social-link--wechat   { background-color: var(--brand-wechat); }
+    .social-link--github   { background-color: var(--brand-github); }
+
+    /* 右侧彩色链接列表（增加上下呼吸感与分割线绘制动效） */
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      inline-size: 100%;
+    }
+
+    .link-item {
+      position: relative;
+      padding-block: var(--link-py);
+    }
+
+    .link-item + .link-item::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 1px;
+      background-color: var(--color-divider);
+      transform-origin: left center;
+      animation: orix-line-draw 0.75s var(--ease-orix) both;
+      animation-delay: var(--line-delay, 0.35s);
+    }
+
+    .link-item:first-child {
+      padding-block-start: 0;
+    }
+
+    .link-item:last-child {
+      padding-block-end: 0;
+    }
+
+    .link-item a {
+      display: inline-block;
+      font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.12rem);
+      line-height: 1.5;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 1.5px;
+      transition:
+        transform 0.35s var(--ease-spring),
+        opacity 0.2s ease,
+        text-underline-offset 0.25s var(--ease-orix);
+    }
+
+    .link-item a:hover,
+    .link-item a:focus-visible {
+      opacity: 0.76;
+      transform: translateX(6px);
+      text-underline-offset: 7px;
+    }
+
+    .link-item a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .link-green    { color: var(--link-green); }
+    .link-pink     { color: var(--link-pink); }
+    .link-cyan     { color: var(--link-cyan); }
+    .link-lavender { color: var(--link-lavender); }
+
+    /* ============================================================
+       联系方式原生弹窗（邮箱 / 微信二维码 / Contact）
+       ============================================================ */
+    dialog.site-dialog {
+      padding: 0;
+      border: 1px solid #ececec;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--color-ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+      width: min(90vw, 340px);
+      font-family: var(--font-sans);
+    }
+
+    dialog.site-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(4px);
+    }
+
+    .site-dialog-inner {
+      padding: 22px 22px 20px;
+    }
+
+    .site-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 16px;
+    }
+
+    .site-dialog-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .site-dialog-close {
+      appearance: none;
+      border: none;
+      background: #f4f4f5;
+      color: #52525b;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .site-dialog-close:hover {
+      background: #e4e4e7;
+      color: var(--color-ink);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8f9fa;
+      margin-block-end: 10px;
+    }
+
+    .contact-row:last-child {
+      margin-block-end: 0;
+    }
+
+    .contact-value {
+      font-size: 0.88rem;
+      color: var(--color-ink);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-value:hover {
+      text-decoration: underline;
+    }
+
+    .contact-copy-btn {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      background: #ffffff;
+      color: #3f3f46;
+      border: 1px solid #e4e4e7;
+      font: 500 12px/1 var(--font-sans);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .contact-copy-btn:hover {
+      border-color: #a1a1aa;
+      color: #18181b;
+    }
+
+    .contact-copy-btn.copied {
+      background: #1ab368;
+      border-color: #1ab368;
+      color: #ffffff;
+    }
+
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-img {
+      display: block;
+      inline-size: 210px;
+      block-size: 210px;
+      border-radius: 14px;
+      border: 1px solid #f0f0f0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    .qr-card .contact-row {
+      inline-size: 100%;
+    }
+
+    .contact-section-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-block: 14px 8px;
+    }
+
+    .contact-section-label:first-of-type {
+      margin-block-start: 0;
+    }
+
+    /* ============================================================
+       Orix Framer 首页风格动效：
+       逐词柔和模糊上浮 + 头像/图标弹性入场 + 右侧链接阶梯显现
+       ============================================================ */
+    @keyframes orix-word-reveal {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes orix-pop-in {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.86);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes orix-line-draw {
+      0% {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+
+    .anim-avatar {
+      animation: orix-pop-in 0.75s var(--ease-orix) both;
+      animation-delay: 0.04s;
+    }
+
+    .anim-word {
+      animation: orix-word-reveal 0.72s var(--ease-orix) both;
+      animation-delay: var(--d, 0.12s);
+    }
+
+    .anim-tagline {
+      animation: orix-word-reveal 0.72s var(--ease-orix) both;
+      animation-delay: 0.34s;
+    }
+
+    .social-list li {
+      animation: orix-pop-in 0.62s var(--ease-spring) both;
+    }
+    .social-list li:nth-child(1) { animation-delay: 0.42s; }
+    .social-list li:nth-child(2) { animation-delay: 0.49s; }
+    .social-list li:nth-child(3) { animation-delay: 0.56s; }
+    .social-list li:nth-child(4) { animation-delay: 0.63s; }
+
+    .link-item a {
+      animation: orix-word-reveal 0.7s var(--ease-orix) both;
+    }
+    .link-item:nth-child(1) a { animation-delay: 0.24s; }
+    .link-item:nth-child(2) a { animation-delay: 0.33s; }
+    .link-item:nth-child(3) a { animation-delay: 0.42s; }
+    .link-item:nth-child(4) a { animation-delay: 0.51s; }
+
+    .link-item:nth-child(2) { --line-delay: 0.30s; }
+    .link-item:nth-child(3) { --line-delay: 0.39s; }
+    .link-item:nth-child(4) { --line-delay: 0.48s; }
+
+    /* 窄屏自动切换为单列布局 */
+    @container profile-layout (inline-size < 700px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+        row-gap: 3rem;
+      }
+
+      .link-item {
+        padding-block: 1.45rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      .anim-avatar,
+      .anim-word,
+      .anim-tagline,
+      .social-list li,
+      .link-item a,
+      .link-item + .link-item::before {
+        animation: none !important;
+      }
+
+      .avatar,
+      .social-link,
+      .link-item a {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="profile-grid">
+      <!-- 左侧：头像 + 手写标题 + 简介 + 社交图标 -->
+      <section class="profile-intro" aria-label="Profile">
+        <div class="ve-avatar-wrap movable-block" style="display: block; width: fit-content; --tx: -172px; --ty: -56px;"><img class="avatar anim-avatar" src="./alizesd-avatar.png" alt="Alizesd avatar" width="86" height="86"></div>
+
+        <h1 class="greeting movable-block" style="--tx: -181px; --ty: -68px;">
+          <span class="line">
+            <span class="word anim-word" style="--d: 0.12s">Hi!</span>
+          </span>
+          <span class="line">
+            <span class="word anim-word" style="--d: 0.20s">I'm</span>
+            <span class="word anim-word" style="--d: 0.28s">Alizesd.</span>
+          </span>
+        </h1>
+
+        <p class="tagline anim-tagline movable-block" style="--tx: -189px; --ty: -68px;">gamer, developer, and artist(buffering...)</p>
+
+        <ul class="social-list movable-block" aria-label="Social links" style="--tx: -170px; --ty: 1px;">
+          <li>
+            <a class="social-link social-link--bilibili" href="https://space.bilibili.com/178395610" target="_blank" rel="noopener noreferrer" aria-label="Bilibili">
+              <!-- Bilibili 小电视图标 -->
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7.6 4.2a.9.9 0 0 1 1.27 0l1.95 1.95h2.36l1.95-1.95a.9.9 0 1 1 1.27 1.27l-.98.98h1.83A3.75 3.75 0 0 1 21 10.2v6.55a3.75 3.75 0 0 1-3.75 3.75H6.75A3.75 3.75 0 0 1 3 16.75V10.2a3.75 3.75 0 0 1 3.75-3.75h1.83l-.98-.98a.9.9 0 0 1 0-1.27zM6.75 8.25A1.95 1.95 0 0 0 4.8 10.2v6.55a1.95 1.95 0 0 0 1.95 1.95h10.5a1.95 1.95 0 0 0 1.95-1.95V10.2a1.95 1.95 0 0 0-1.95-1.95H6.75zm2.4 3.45a.95.95 0 0 1 .95.95v1.9a.95.95 0 0 1-1.9 0v-1.9a.95.95 0 0 1 .95-.95zm5.7 0a.95.95 0 0 1 .95.95v1.9a.95.95 0 0 1-1.9 0v-1.9a.95.95 0 0 1 .95-.95z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-link social-link--github" href="https://github.com/Alizesd" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <!-- GitHub Octocat 图标 -->
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-link social-link--wechat" href="#wechat" data-open-dialog="wechatDialog" aria-label="WeChat">
+              <!-- 微信双气泡图标 -->
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9.6 4.5c-3.9 0-7.1 2.7-7.1 6 0 1.9 1 3.6 2.6 4.7l-.65 2.05 2.3-1.15c.9.25 1.85.4 2.85.4.35 0 .7-.02 1.03-.06a5.4 5.4 0 0 1-.28-1.74c0-3.1 2.8-5.6 6.25-5.6.2 0 .4.01.6.03C16.55 6.45 13.4 4.5 9.6 4.5zm-2.3 4.8a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm4.6 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm4.65 1.3c-3.15 0-5.7 2.15-5.7 4.8 0 2.65 2.55 4.8 5.7 4.8.75 0 1.5-.12 2.18-.35l1.82.92-.5-1.65c1.3-.9 2.1-2.25 2.1-3.72 0-2.65-2.55-4.8-5.6-4.8zm-1.85 3.9a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm3.7 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-link social-link--email" href="mailto:alizesd.03@gmail.com" data-open-dialog="emailDialog" aria-label="Email">
+              <!-- 邮箱图标 -->
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11zm2.1-.5 5.9 4.6L17.9 6H6.1zm11.9 2.2-5.4 4.2a1 1 0 0 1-1.2 0L6 8.2v9.3c0 .3.2.5.5.5h11c.3 0 .5-.2.5-.5V8.2z"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 右侧：带浅灰分割线的彩色链接列表 -->
+      <nav aria-label="Featured links" class="movable-block" style="--tx: 92px; --ty: -12px;">
+        <ul class="link-list">
+          <li class="link-item">
+            <a class="link-green" href="#about-me">about me</a>
+          </li>
+          <li class="link-item">
+            <a class="link-pink" href="#my-work">my work</a>
+          </li>
+          <li class="link-item">
+            <a class="link-cyan" href="#links">Links</a>
+          </li>
+          <li class="link-item">
+            <a class="link-lavender" href="#contact" data-open-dialog="contactDialog">contact</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- 邮箱弹窗 -->
+    <dialog class="site-dialog" id="emailDialog">
+      <div class="site-dialog-inner">
+        <div class="site-dialog-head">
+          <h2 class="site-dialog-title">Email</h2>
+          <button type="button" class="site-dialog-close" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <div class="contact-row">
+          <a class="contact-value" href="mailto:alizesd.03@gmail.com">alizesd.03@gmail.com</a>
+          <button type="button" class="contact-copy-btn" data-copy="alizesd.03@gmail.com">复制</button>
+        </div>
+        <div class="contact-row">
+          <a class="contact-value" href="mailto:1364661441@qq.com">1364661441@qq.com</a>
+          <button type="button" class="contact-copy-btn" data-copy="1364661441@qq.com">复制</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 微信二维码弹窗 -->
+    <dialog class="site-dialog" id="wechatDialog">
+      <div class="site-dialog-inner">
+        <div class="site-dialog-head">
+          <h2 class="site-dialog-title">WeChat</h2>
+          <button type="button" class="site-dialog-close" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <div class="qr-card">
+          <img class="qr-img" src="./alizesd-wechat-qr.png" alt="WeChat QR Code" width="210" height="210">
+          <div class="contact-row">
+            <span class="contact-value">微信号：alizesd</span>
+            <button type="button" class="contact-copy-btn" data-copy="alizesd">复制</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Contact 综合联系方式弹窗 -->
+    <dialog class="site-dialog" id="contactDialog">
+      <div class="site-dialog-inner">
+        <div class="site-dialog-head">
+          <h2 class="site-dialog-title">Contact</h2>
+          <button type="button" class="site-dialog-close" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <div class="contact-section-label">Email</div>
+        <div class="contact-row">
+          <a class="contact-value" href="mailto:alizesd.03@gmail.com">alizesd.03@gmail.com</a>
+          <button type="button" class="contact-copy-btn" data-copy="alizesd.03@gmail.com">复制</button>
+        </div>
+        <div class="contact-row">
+          <a class="contact-value" href="mailto:1364661441@qq.com">1364661441@qq.com</a>
+          <button type="button" class="contact-copy-btn" data-copy="1364661441@qq.com">复制</button>
+        </div>
+        <div class="contact-section-label">WeChat</div>
+        <div class="qr-card">
+          <img class="qr-img" src="./alizesd-wechat-qr.png" alt="WeChat QR Code" width="210" height="210">
+          <div class="contact-row">
+            <span class="contact-value">微信号：alizesd</span>
+            <button type="button" class="contact-copy-btn" data-copy="alizesd">复制</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      (() => {
+        document.addEventListener('click', async (e) => {
+          const trigger = e.target.closest('[data-open-dialog]');
+          if (trigger && !document.body.classList.contains('ve-editing')) {
+            const dlg = document.getElementById(trigger.getAttribute('data-open-dialog'));
+            if (dlg && !dlg.open) {
+              e.preventDefault();
+              dlg.showModal();
+            }
+            return;
+          }
+
+          const closeBtn = e.target.closest('[data-close-dialog]');
+          if (closeBtn) {
+            closeBtn.closest('dialog')?.close();
+            return;
+          }
+
+          const copyBtn = e.target.closest('[data-copy]');
+          if (copyBtn) {
+            const text = copyBtn.getAttribute('data-copy');
+            try {
+              await navigator.clipboard.writeText(text);
+              const old = copyBtn.textContent;
+              copyBtn.textContent = '已复制';
+              copyBtn.classList.add('copied');
+              setTimeout(() => {
+                copyBtn.textContent = old;
+                copyBtn.classList.remove('copied');
+              }, 1400);
+            } catch (_) {}
+            return;
+          }
+
+          if (e.target.tagName === 'DIALOG' && e.target.classList.contains('site-dialog')) {
+            e.target.close();
+          }
+        });
+      })();
+    </script>
+  </main>
+</body>
+</html>
