@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--avatar-size: 100px; --greeting-size: 76px; --link-py: 46px; --greeting-lh: 1.23;">
-<head>
+<html lang="en" style="--avatar-size: 100px; --greeting-size: 76px; --link-py: 46px; --greeting-lh: 1.23;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hi! I'm Alizesd.</title>
@@ -146,12 +145,18 @@
       border-radius: 50%;
       object-fit: cover;
       margin-block-end: var(--avatar-mb);
-      transition: transform 0.45s var(--ease-spring), box-shadow 0.35s var(--ease-orix);
+      cursor: pointer;
+      scale: 1;
+      transition: scale 0.38s var(--ease-spring), box-shadow 0.35s var(--ease-orix);
     }
 
     .avatar:hover {
-      transform: scale(1.06) rotate(-2deg);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      scale: 1.08;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    .avatar:active {
+      scale: 0.98;
     }
 
     .greeting {
@@ -273,7 +278,7 @@
       text-underline-offset: 5px;
       text-decoration-thickness: 1.5px;
       transition:
-        transform 0.35s var(--ease-spring),
+        translate 0.35s var(--ease-spring),
         opacity 0.2s ease,
         text-underline-offset 0.25s var(--ease-orix);
     }
@@ -281,7 +286,7 @@
     .link-item a:hover,
     .link-item a:focus-visible {
       opacity: 0.76;
-      transform: translateX(6px);
+      translate: 6px 0;
       text-underline-offset: 7px;
     }
 
@@ -562,7 +567,7 @@
           </span>
         </h1>
 
-        <p class="tagline anim-tagline movable-block" style="--tx: -189px; --ty: -68px;">gamer, developer, and artist(buffering...)</p>
+        <p class="tagline anim-tagline movable-block" style="--tx: -189px; --ty: -68px;">gamer, and developer (buffering...)</p>
 
         <ul class="social-list movable-block" aria-label="Social links" style="--tx: -170px; --ty: 1px;">
           <li>
@@ -624,7 +629,7 @@
       <div class="site-dialog-inner">
         <div class="site-dialog-head">
           <h2 class="site-dialog-title">Email</h2>
-          <button type="button" class="site-dialog-close" data-close-dialog aria-label="Close">×</button>
+          <button type="button" class="site-dialog-close" data-close-dialog="" aria-label="Close">×</button>
         </div>
         <div class="contact-row">
           <a class="contact-value" href="mailto:alizesd.03@gmail.com">alizesd.03@gmail.com</a>
@@ -642,7 +647,7 @@
       <div class="site-dialog-inner">
         <div class="site-dialog-head">
           <h2 class="site-dialog-title">WeChat</h2>
-          <button type="button" class="site-dialog-close" data-close-dialog aria-label="Close">×</button>
+          <button type="button" class="site-dialog-close" data-close-dialog="" aria-label="Close">×</button>
         </div>
         <div class="qr-card">
           <img class="qr-img" src="./alizesd-wechat-qr.png" alt="WeChat QR Code" width="210" height="210">
@@ -659,7 +664,7 @@
       <div class="site-dialog-inner">
         <div class="site-dialog-head">
           <h2 class="site-dialog-title">Contact</h2>
-          <button type="button" class="site-dialog-close" data-close-dialog aria-label="Close">×</button>
+          <button type="button" class="site-dialog-close" data-close-dialog="" aria-label="Close">×</button>
         </div>
         <div class="contact-section-label">Email</div>
         <div class="contact-row">
@@ -681,47 +686,92 @@
       </div>
     </dialog>
 
-    <script>
-      (() => {
-        document.addEventListener('click', async (e) => {
-          const trigger = e.target.closest('[data-open-dialog]');
-          if (trigger && !document.body.classList.contains('ve-editing')) {
-            const dlg = document.getElementById(trigger.getAttribute('data-open-dialog'));
-            if (dlg && !dlg.open) {
-              e.preventDefault();
-              dlg.showModal();
-            }
-            return;
-          }
+    <script type="module">
+      import * as foley from './foley.js';
 
-          const closeBtn = e.target.closest('[data-close-dialog]');
-          if (closeBtn) {
-            closeBtn.closest('dialog')?.close();
-            return;
-          }
+      // Foley (usefoley.dev) Soft 主题交互音效
+      foley.set({ theme: 'soft', volume: 0.65, localize: 0.35 });
 
-          const copyBtn = e.target.closest('[data-copy]');
-          if (copyBtn) {
-            const text = copyBtn.getAttribute('data-copy');
-            try {
-              await navigator.clipboard.writeText(text);
-              const old = copyBtn.textContent;
-              copyBtn.textContent = '已复制';
-              copyBtn.classList.add('copied');
-              setTimeout(() => {
-                copyBtn.textContent = old;
-                copyBtn.classList.remove('copied');
-              }, 1400);
-            } catch (_) {}
-            return;
-          }
+      const unlockAudio = () => {
+        try { foley.unlock(); } catch (_) {}
+      };
+      window.addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
+      window.addEventListener('keydown', unlockAudio, { once: true, capture: true });
 
-          if (e.target.tagName === 'DIALOG' && e.target.classList.contains('site-dialog')) {
-            e.target.close();
+      const playSoft = (cue, el) => {
+        try {
+          const opts = el ? { pan: foley.panFor(el) } : undefined;
+          foley.play(cue, opts);
+        } catch (_) {}
+      };
+
+      // 悬停轻柔音效
+      document.addEventListener('pointerenter', (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        if (target.matches('.avatar')) {
+          playSoft('bubble', target);
+        } else if (target.matches('.social-link')) {
+          playSoft('hover', target);
+        } else if (target.matches('.link-item a')) {
+          playSoft('tick', target);
+        }
+      }, true);
+
+      // 点击交互 & 联系方式弹窗
+      document.addEventListener('click', async (e) => {
+        const isEditing = document.body.classList.contains('ve-editing');
+
+        const avatarEl = e.target.closest('.avatar');
+        if (avatarEl && !isEditing) {
+          playSoft('pop', avatarEl);
+        }
+
+        const trigger = e.target.closest('[data-open-dialog]');
+        if (trigger && !isEditing) {
+          const dlg = document.getElementById(trigger.getAttribute('data-open-dialog'));
+          if (dlg && !dlg.open) {
+            e.preventDefault();
+            playSoft('rise', trigger);
+            dlg.showModal();
           }
-        });
-      })();
+          return;
+        }
+
+        const navOrSocial = e.target.closest('.social-link, .link-item a');
+        if (navOrSocial && !isEditing) {
+          playSoft('tap', navOrSocial);
+        }
+
+        const closeBtn = e.target.closest('[data-close-dialog]');
+        if (closeBtn) {
+          playSoft('drop', closeBtn);
+          closeBtn.closest('dialog')?.close();
+          return;
+        }
+
+        const copyBtn = e.target.closest('[data-copy]');
+        if (copyBtn) {
+          const text = copyBtn.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(text);
+            playSoft('success', copyBtn);
+            const old = copyBtn.textContent;
+            copyBtn.textContent = '已复制';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+              copyBtn.textContent = old;
+              copyBtn.classList.remove('copied');
+            }, 1400);
+          } catch (_) {}
+          return;
+        }
+
+        if (e.target.tagName === 'DIALOG' && e.target.classList.contains('site-dialog')) {
+          playSoft('drop', e.target);
+          e.target.close();
+        }
+      });
     </script>
   </main>
-</body>
-</html>
+</body></html>
