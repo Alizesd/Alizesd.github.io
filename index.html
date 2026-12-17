@@ -301,6 +301,70 @@
     .link-cyan     { color: var(--link-cyan); }
     .link-lavender { color: var(--link-lavender); }
 
+    /* 右上角极简音效开关按钮 */
+    .sound-toggle {
+      position: fixed;
+      inset-block-start: 22px;
+      inset-inline-end: 24px;
+      z-index: 20;
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 50%;
+      border: 1px solid #eaeaea;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      color: #52525b;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition:
+        scale 0.32s var(--ease-spring),
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.25s var(--ease-orix);
+    }
+
+    .sound-toggle:hover,
+    .sound-toggle:focus-visible {
+      scale: 1.07;
+      color: var(--color-ink);
+      border-color: #d4d4d8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .sound-toggle:active {
+      scale: 0.95;
+    }
+
+    .sound-toggle:focus-visible {
+      outline: 2px solid var(--color-ink);
+      outline-offset: 3px;
+    }
+
+    .sound-toggle svg {
+      inline-size: 18px;
+      block-size: 18px;
+      display: block;
+    }
+
+    .sound-toggle .icon-sound-off {
+      display: none;
+    }
+
+    .sound-toggle[aria-pressed="false"] {
+      color: #a1a1aa;
+    }
+
+    .sound-toggle[aria-pressed="false"] .icon-sound-on {
+      display: none;
+    }
+
+    .sound-toggle[aria-pressed="false"] .icon-sound-off {
+      display: block;
+    }
+
     /* ============================================================
        联系方式原生弹窗（邮箱 / 微信二维码 / Contact）
        ============================================================ */
@@ -552,6 +616,20 @@
 </head>
 <body>
   <main class="page-shell">
+    <!-- 右上角音效开关按钮 -->
+    <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="关闭点击音效" title="点击音效：开">
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+        <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+        <path d="m22 9-6 6"></path>
+        <path d="m16 9 6 6"></path>
+      </svg>
+    </button>
+
     <div class="profile-grid">
       <!-- 左侧：头像 + 手写标题 + 简介 + 社交图标 -->
       <section class="profile-intro" aria-label="Profile">
@@ -689,34 +767,47 @@
     <script type="module">
       import * as foley from './foley.js';
 
-      // Foley (usefoley.dev) Soft 主题交互音效
-      foley.set({ theme: 'soft', volume: 0.65, localize: 0.35 });
+      // Foley (usefoley.dev) Soft 主题点击音效（默认开启，支持右上角一键静音）
+      const STORAGE_KEY = 'alizesd-sound-muted';
+      let isMuted = false;
+      try {
+        isMuted = localStorage.getItem(STORAGE_KEY) === '1';
+      } catch (_) {}
 
-      const unlockAudio = () => {
-        try { foley.unlock(); } catch (_) {}
+      foley.set({ theme: 'soft', volume: 0.65, localize: 0.35, muted: isMuted, hover: false });
+
+      const soundToggle = document.getElementById('soundToggle');
+      const syncToggleUI = () => {
+        if (!soundToggle) return;
+        const on = !isMuted;
+        soundToggle.setAttribute('aria-pressed', String(on));
+        soundToggle.setAttribute('aria-label', on ? '关闭点击音效' : '开启点击音效');
+        soundToggle.title = on ? '点击音效：开' : '点击音效：关';
       };
-      window.addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
-      window.addEventListener('keydown', unlockAudio, { once: true, capture: true });
+      syncToggleUI();
 
       const playSoft = (cue, el) => {
+        if (isMuted) return;
         try {
+          foley.unlock();
           const opts = el ? { pan: foley.panFor(el) } : undefined;
           foley.play(cue, opts);
         } catch (_) {}
       };
 
-      // 悬停轻柔音效
-      document.addEventListener('pointerenter', (e) => {
-        const target = e.target;
-        if (!(target instanceof Element)) return;
-        if (target.matches('.avatar')) {
-          playSoft('bubble', target);
-        } else if (target.matches('.social-link')) {
-          playSoft('hover', target);
-        } else if (target.matches('.link-item a')) {
-          playSoft('tick', target);
-        }
-      }, true);
+      if (soundToggle) {
+        soundToggle.addEventListener('click', () => {
+          isMuted = !isMuted;
+          foley.set({ muted: isMuted });
+          try {
+            localStorage.setItem(STORAGE_KEY, isMuted ? '1' : '0');
+          } catch (_) {}
+          syncToggleUI();
+          if (!isMuted) {
+            playSoft('on', soundToggle);
+          }
+        });
+      }
 
       // 点击交互 & 联系方式弹窗
       document.addEventListener('click', async (e) => {
